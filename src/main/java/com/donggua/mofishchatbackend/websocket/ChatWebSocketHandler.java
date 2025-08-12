@@ -148,7 +148,7 @@ public class ChatWebSocketHandler implements WebSocketHandler {
             handleRobotCommand(session, user, content);
         } else {
             // 普通聊天消息
-            Map<String, Object> chatMessage = createMessage(content, user.getNickname(), "text");
+            Map<String, Object> chatMessage = createMessage(content, user.getNickname(), CHAT_MESSAGE);
             messages.add(chatMessage);
             
             ObjectNode messageBroadcast = objectMapper.createObjectNode();
@@ -162,7 +162,7 @@ public class ChatWebSocketHandler implements WebSocketHandler {
     
     private void handleRobotCommand(WebSocketSession session, UserInfo user, String command) throws IOException {
         // 先广播用户的命令消息
-        Map<String, Object> userMessage = createMessage(command, user.getNickname(), "text");
+        Map<String, Object> userMessage = createMessage(command, user.getNickname(), CHAT_MESSAGE);
         messages.add(userMessage);
         
         ObjectNode userBroadcast = objectMapper.createObjectNode();
